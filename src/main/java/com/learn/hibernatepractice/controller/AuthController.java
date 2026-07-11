@@ -2,7 +2,10 @@ package com.learn.hibernatepractice.controller;
 
 import com.learn.hibernatepractice.dto.LoginRequest;
 import com.learn.hibernatepractice.service.AuthenticationService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,13 +20,20 @@ public class AuthController {
     private final AuthenticationService authenticationService;
 
     @PostMapping("/login")
-    public String login(@RequestBody LoginRequest request) {
+    public ResponseEntity<String> login(
+            @RequestBody LoginRequest request,
+            HttpServletRequest httpServletRequest,
+            HttpServletResponse httpServletResponse
+    ) {
 
-        Authentication authentication =
-                authenticationService.authenticate(request);
+        authenticationService.authenticate(
+                request,
+                httpServletRequest,
+                httpServletResponse
+        );
 
-        return "Login Successful : " + authentication.getName();
-
+        return ResponseEntity.ok("Login Successful");
     }
+
 
 }
